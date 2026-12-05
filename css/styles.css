@@ -37,10 +37,12 @@ a{color:inherit}
 .hero__title{font-size:clamp(2.8rem,6.4vw,6.2rem);line-height:.95;text-transform:uppercase;letter-spacing:-.025em}
 .hero__title em{font-style:normal;color:var(--red)}
 .hero__lead{max-width:34ch;font-size:1.15rem;color:var(--muted)}
-.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;rotate:6deg;scale:1.12;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-.wall__col{min-height:0}
-.wall__track{display:flex;flex-direction:column}
-.wall .ph{aspect-ratio:2/3;margin-bottom:14px;border-radius:14px;flex:none}
+/* hero ring: 9 photos on one 3D ring (radius fits 9 cards with ~20% gaps) */
+.ring-scene{--cw:clamp(150px,15vw,230px);--r:calc(var(--cw)*1.72);position:relative;perspective:1500px;perspective-origin:50% 40%}
+.rig{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(-10deg) rotateZ(5deg) scale(.9)}
+.ring{transform-style:preserve-3d}
+.ring .ph{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.7);width:var(--cw);aspect-ratio:5/7;border-radius:18px;transform:rotateY(calc(var(--i)*40deg)) translateZ(var(--r))}
+.ring .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--black);opacity:var(--o,0)}
 .ph{position:relative;background:var(--img) center/cover,linear-gradient(160deg,#3a2422,var(--surface))}
 .motion-toggle{position:absolute;left:var(--pad);bottom:20px;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;min-height:32px}
 
@@ -95,7 +97,6 @@ a{color:inherit}
 @media (max-width:900px){
   .header{gap:12px}.nav{display:none}.header__cta{margin-left:auto;min-height:40px;padding:0 16px}
   .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;max-height:none;gap:16px;padding-top:36px}
-  .wall{height:380px}
   .motion-toggle{bottom:6px}
   .app{grid-template-columns:1fr}
   .features div{grid-template-columns:1fr}
@@ -107,11 +108,11 @@ html.static .hero{height:900px;min-height:0}
 html.static .motion-toggle{display:none}
 @media (max-width:900px){html.static .hero{height:auto}}
 
-/* hero sizing: the photo wall must not stretch the grid row */
+/* hero sizing: the photo ring must not stretch the grid row */
 .hero{grid-template-rows:minmax(0,1fr)}
 .hero__copy{position:relative;z-index:1}
-.wall{min-height:0;height:100%}
-@media (max-width:900px){.hero{grid-template-rows:auto 380px;padding-bottom:48px}.wall{height:380px;scale:1;rotate:0deg}}
+.ring-scene{min-height:0;height:100%}
+@media (max-width:900px){.hero{grid-template-rows:auto 380px;padding-bottom:48px}.ring-scene{height:380px;--cw:120px}}
 
 html{-webkit-tap-highlight-color:rgb(255 56 46 / .25)}
 @media (pointer:fine){html{overscroll-behavior:none}}

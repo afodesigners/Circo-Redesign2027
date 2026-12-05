@@ -11,26 +11,34 @@ if (window.gsap) gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 const paint = (el, url) => el.style.setProperty('--img', `url("${url}")`);
 $$('[data-img]').forEach(el => paint(el, CIRCO.IMG(el.dataset.img)));
 
-/* ---------- Hero photo wall ----------
-   Each photo appears once (no duplicated loop track), so columns drift up and back instead of looping. */
-const columns = [['street-festival','hockey-action','craft-market'], ['concert-crowd','ski-chairlift','band-drummer'], ['carnival-night','cycling-race','disc-golf']];
-const loops = [];
-$$('.wall__col').forEach((col, i) => {
-  const track = document.createElement('div');
-  track.className = 'wall__track';
-  columns[i].forEach(n => {
-    const card = document.createElement('div');
-    card.className = 'ph';
-    paint(card, CIRCO.IMG(n));
-    track.append(card);
-  });
-  col.append(track);
-  if (animate) {
-    const travel = () => -Math.max(0, track.offsetHeight - col.offsetHeight);
-    const down = i === 1;
-    loops.push(gsap.fromTo(track, { y: down ? travel : 0 }, { y: down ? 0 : travel, duration: 14 + i * 3, ease: 'sine.inOut', yoyo: true, repeat: -1, invalidateOnRefresh: true }));
-  }
+/* ---------- Hero photo ring ----------
+   One ring, each photo once. Motion differs from app.joincirco.com: spins in on load,
+   then turns one card at a time (tick and hold) instead of drifting; tilts back as Events covers the hero. */
+const HERO = ['street-festival','concert-crowd','carnival-night','hockey-action','ski-chairlift','cycling-race','craft-market','band-drummer','disc-golf'];
+const STEP = 360 / HERO.length;
+const ring = $('.ring'), rig = $('.rig');
+const faces = HERO.map((n, i) => {
+  const card = document.createElement('div');
+  card.className = 'ph';
+  card.style.setProperty('--i', i);
+  paint(card, CIRCO.IMG(n));
+  ring.append(card);
+  return card;
 });
+/* cards turned away from the viewer fade into the background */
+const shade = () => {
+  const rot = window.gsap ? gsap.getProperty(ring, 'rotationY') : 0;
+  faces.forEach((card, i) => card.style.setProperty('--o', ((1 - Math.cos((i * STEP + rot) * Math.PI / 180)) * .42).toFixed(2)));
+};
+if (window.gsap) gsap.set(rig, { rotationX: -10, rotationZ: 5, scale: .9 });
+shade();
+const loops = [];
+if (animate) {
+  gsap.from(rig, { scale: .35, opacity: 0, duration: 1.2, ease: 'power3.out' });
+  gsap.from(ring, { rotationY: 220, duration: 1.8, ease: 'power3.out', onUpdate: shade });
+  loops.push(gsap.to(ring, { rotationY: `-=${STEP}`, duration: .9, ease: 'power3.inOut', delay: 2.4, repeat: -1, repeatDelay: 1.5, repeatRefresh: true, onUpdate: shade }));
+  gsap.to(rig, { rotationX: 24, ease: 'none', scrollTrigger: { trigger: '.events', start: 'top bottom', end: () => `top ${$('.header').offsetHeight}`, scrub: true } });
+}
 const toggle = $('.motion-toggle');
 toggle.hidden = !animate;
 toggle.addEventListener('click', () => {
