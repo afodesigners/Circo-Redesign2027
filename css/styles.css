@@ -97,9 +97,8 @@ a{color:inherit}
 .shot img{position:absolute;top:0;left:-95.92%;width:204.08%;height:100%;max-width:none}
 .shot__focus,.pop{display:none}
 
-/* live walkthrough: desktop with motion on (js/app-section.js adds .is-live and pins .app__pin) */
-.app.is-live .app__pin{height:calc(100svh - var(--head));padding-block:clamp(24px,5vh,64px)}
-.app.is-live .app__stage{width:min(100%,calc((100svh - var(--head) - 2*clamp(24px,5vh,64px))*1.1))}
+/* feature steps: desktop with motion on (js/app-section.js adds .is-live) */
+.app.is-live .app__stage{width:min(100%,calc((100svh - var(--head) - 120px)*1.1))}
 .app.is-live .steps{padding-left:28px}
 .app.is-live .steps::before,.app.is-live .steps__fill{content:"";display:block;position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
 .app.is-live .steps__fill{z-index:1;background:var(--red);transform-origin:top;transform:scaleY(.25)}

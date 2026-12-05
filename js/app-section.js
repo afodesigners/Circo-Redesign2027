@@ -1,6 +1,6 @@
-/* ---------- "The app" section: pinned walkthrough ----------
-   GSAP pins the section and scrubs through four steps: the feature list highlights, a red frame moves over the app UI
-   in the screenshot, and floating cards swap. anime.js draws the SVG details in the cards; Motion handles hover/press.
+/* ---------- "The app" section: feature steps ----------
+   Hovering, focusing or clicking a feature highlights it, moves a red frame over the matching app UI in the screenshot
+   and swaps the floating cards (GSAP). anime.js draws the SVG details in the cards; Motion handles hover/press.
    Desktop with motion only. Mobile, reduced motion and ?static get the plain stacked layout. */
 const section = document.querySelector('.app');
 const features = [...section.querySelectorAll('.feature')];
@@ -31,41 +31,31 @@ function setStep(i) {
 }
 
 if (window.gsap && !reduced && !isStatic) {
-  const head = () => document.querySelector('.header').offsetHeight;
+  /* No scroll motion here: the section only takes part in the brik cover stack (main.js). Steps follow the feature list. */
   gsap.matchMedia().add('(min-width: 901px) and (min-height: 620px)', () => {
     section.classList.add('is-live');
     gsap.set(focus, frame(0));
     gsap.set(shot, { rotation: STEPS[0].rotation });
     gsap.set(pops, { autoAlpha: 0, y: 24 });
     gsap.set(popsFor(0), { autoAlpha: 1, y: 0 });
-    gsap.set(fill, { scaleY: .25 });
-
-    /* one timeline unit per step; label sN sits where step N is fully shown */
-    const tl = gsap.timeline({
-      defaults: { ease: 'power2.inOut' },
-      scrollTrigger: {
-        trigger: '.app__pin', pin: true, start: () => `top ${head()}`, end: () => `+=${innerHeight * 2.4}`,
-        scrub: .5, refreshPriority: 1, /* refresh before the cover-stack trigger in main.js, which reads .app's pinned height */
-        snap: { snapTo: 'labels', duration: { min: .2, max: .6 }, delay: .05, ease: 'power1.inOut' },
-        onUpdate: () => setStep(Math.round(tl.time())),
-      },
-    }).addLabel('s0', 0);
-    for (let i = 1; i < STEPS.length; i++) {
-      const t = i - 1 + .15;
-      tl.to(popsFor(i - 1), { autoAlpha: 0, y: -24, duration: .3 }, t)
-        .to(focus, { ...frame(i), duration: .7 }, t)
-        .to(shot, { rotation: STEPS[i].rotation, duration: .7 }, t)
-        .to(fill, { scaleY: (i + 1) / STEPS.length, duration: .7 }, t)
-        .to(popsFor(i), { autoAlpha: 1, y: 0, duration: .35, stagger: .08 }, t + .4)
-        .addLabel(`s${i}`, i);
-    }
-    tl.set({}, {}, STEPS.length - 1);
-
-    features.forEach((f, i) => { f.onclick = () => scrollTo({ top: tl.scrollTrigger.labelToScroll(`s${i}`), behavior: 'smooth' }); });
+    gsap.set(fill, { scaleY: 1 / STEPS.length });
     setStep(0);
+
+    const go = i => {
+      if (i === current) return;
+      const prev = current;
+      setStep(i);
+      gsap.to(popsFor(prev), { autoAlpha: 0, y: -24, duration: .25, ease: 'power2.in', overwrite: true });
+      gsap.fromTo(popsFor(i), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .4, delay: .15, stagger: .08, ease: 'power3.out', overwrite: true });
+      gsap.to(focus, { ...frame(i), duration: .55, ease: 'power3.inOut', overwrite: true });
+      gsap.to(shot, { rotation: STEPS[i].rotation, duration: .55, ease: 'power3.inOut', overwrite: true });
+      gsap.to(fill, { scaleY: (i + 1) / STEPS.length, duration: .55, ease: 'power3.inOut', overwrite: true });
+    };
+    features.forEach((f, i) => { f.onclick = f.onmouseenter = f.onfocus = () => go(i); });
     return () => {
       section.classList.remove('is-live');
-      features.forEach(f => { f.onclick = null; f.removeAttribute('aria-current'); });
+      features.forEach(f => { f.onclick = f.onmouseenter = f.onfocus = null; f.removeAttribute('aria-current'); });
+      gsap.set([focus, shot, fill, ...pops], { clearProps: 'all' });
       current = -1;
     };
   });
