@@ -123,3 +123,7 @@ html{-webkit-tap-highlight-color:rgb(255 56 46 / .25)}
   .nav{display:flex;order:3;width:100%;margin:0;gap:20px;justify-content:space-between}
   .nav a{font-size:.85rem;padding:6px 0}
 }
+
+/* cover stack: sections that slide over the pinned one before them */
+.events,.vision{position:relative;z-index:1;background:var(--black)}
+.join{position:relative;z-index:1}

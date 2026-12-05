@@ -113,6 +113,18 @@ getEvents().then(list => {
 if (animate) {
   document.fonts.ready.then(() => {
     gsap.from(new SplitText('.hero__title', { type: 'words' }).words, { yPercent: 60, opacity: 0, duration: .8, stagger: .06, ease: 'power3.out' });
+    gsap.from(['.hero__lead', '.hero .actions'], { y: 24, opacity: 0, duration: .6, stagger: .1, delay: .35, ease: 'power3.out' });
+
+    /* Cover stack (after brik.space): a section holds still and recedes while the next one slides over it */
+    const head = () => $('.header').offsetHeight;
+    [['.hero', '.events'], ['.why', '.vision'], ['.app', '.join']].forEach(([a, b]) => {
+      const el = $(a);
+      gsap.timeline({ scrollTrigger: {
+        trigger: el, endTrigger: b, pin: true, pinSpacing: false, scrub: true, invalidateOnRefresh: true,
+        start: () => el.offsetHeight > innerHeight - head() ? 'bottom bottom' : `top ${head()}`,
+        end: () => `top ${head()}`,
+      } }).to(el, { scale: .94, opacity: .35, borderRadius: 28, ease: 'none' });
+    });
     SplitText.create('.why__statement', { type: 'words', autoSplit: true, onSplit: self =>
       gsap.fromTo(self.words, { opacity: .18 }, { opacity: 1, stagger: .1, ease: 'none',
         scrollTrigger: { trigger: '.why__statement', start: 'top 80%', end: 'bottom 45%', scrub: true } }) });
