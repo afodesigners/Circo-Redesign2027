@@ -37,12 +37,15 @@ a{color:inherit}
 .hero__title{font-size:clamp(2.8rem,6.4vw,6.2rem);line-height:.95;text-transform:uppercase;letter-spacing:-.025em}
 .hero__title em{font-style:normal;color:var(--red)}
 .hero__lead{max-width:34ch;font-size:1.15rem;color:var(--muted)}
-/* hero ring: 9 photos on one 3D ring (radius fits 9 cards with ~20% gaps) */
-.ring-scene{--cw:clamp(150px,15vw,230px);--r:calc(var(--cw)*1.72);position:relative;perspective:1500px;perspective-origin:50% 40%}
-.rig{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(-10deg) rotateZ(5deg) scale(.9)}
-.ring{transform-style:preserve-3d}
-.ring .ph{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.7);width:var(--cw);aspect-ratio:5/7;border-radius:18px;transform:rotateY(calc(var(--i)*40deg)) translateZ(var(--r))}
-.ring .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--black);opacity:var(--o,0)}
+/* hero cylinder: 3 stacked rings of 12 cards (radius fits 12 cards with ~12% gaps) */
+.ring-scene{--cw:clamp(150px,14vw,220px);--ch:calc(var(--cw)*.68);--r:calc(var(--cw)*2.14);position:relative;margin-right:calc(var(--pad)*-1);perspective:1600px;perspective-origin:45% 45%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.rig{position:absolute;left:58%;top:50%;transform-style:preserve-3d;transform:rotateX(12deg) rotateZ(-8deg) scale(.9)}
+.band{position:absolute;transform-style:preserve-3d}
+.band .ph{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*30deg)) translateZ(var(--r))}
+.band .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgb(0 0 0 / .75))}
+.band .ph::after{content:"";position:absolute;inset:0;z-index:2;background:var(--black);opacity:var(--o,0)}
+.ring__tag{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font:900 clamp(.75rem,1vw,1rem)/1.05 var(--display);color:var(--cream)}
+.ring__tag small{display:block;margin-bottom:3px;font:600 .58rem/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .ph{position:relative;background:var(--img) center/cover,linear-gradient(160deg,#3a2422,var(--surface))}
 .motion-toggle{position:absolute;left:var(--pad);bottom:20px;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;min-height:32px}
 
@@ -112,7 +115,7 @@ html.static .motion-toggle{display:none}
 .hero{grid-template-rows:minmax(0,1fr)}
 .hero__copy{position:relative;z-index:1}
 .ring-scene{min-height:0;height:100%}
-@media (max-width:900px){.hero{grid-template-rows:auto 380px;padding-bottom:48px}.ring-scene{height:380px;--cw:120px}}
+@media (max-width:900px){.hero{grid-template-rows:auto 380px;padding-bottom:48px}.ring-scene{height:380px;--cw:110px;mask-image:none;margin-inline:calc(var(--pad)*-1)}.ring__tag{left:8px;bottom:6px;font-size:.62rem}.ring__tag small{display:none}}
 
 html{-webkit-tap-highlight-color:rgb(255 56 46 / .25)}
 @media (pointer:fine){html{overscroll-behavior:none}}

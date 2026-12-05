@@ -11,40 +11,64 @@ if (window.gsap) gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 const paint = (el, url) => el.style.setProperty('--img', `url("${url}")`);
 $$('[data-img]').forEach(el => paint(el, CIRCO.IMG(el.dataset.img)));
 
-/* ---------- Hero photo ring ----------
-   One ring, each photo once. Motion differs from app.joincirco.com: spins in on load,
-   then turns one card at a time (tick and hold) instead of drifting; tilts back as Events covers the hero. */
-const HERO = ['street-festival','concert-crowd','carnival-night','hockey-action','ski-chairlift','cycling-race','craft-market','band-drummer','disc-golf'];
-const STEP = 360 / HERO.length;
-const ring = $('.ring'), rig = $('.rig');
-const faces = HERO.map((n, i) => {
+/* ---------- Hero photo cylinder ----------
+   Three stacked rings that spin on their own. Hero only: photos may repeat across rings (never twice in one ring).
+   Differs from app.joincirco.com: all rings turn the same way at different speeds (they slowly shear past each other),
+   scrolling speeds the spin up, and the cylinder tilts back as Events covers the hero. */
+const HERO = [
+  ['street-festival','Community','Street Festival'], ['concert-crowd','Music','Live Concert'], ['ski-chairlift','Sports & Adventure','Ski Day'],
+  ['holiday-toast','Nightlife','Holiday Toast Night'], ['farmers-market','Market','Farmers Market'], ['hula-hoop','Family','Hula Hoop Show'],
+  ['hockey-action','Sports & Adventure','Hockey Night'], ['gallery-night','Arts & Culture','Gallery Night'], ['band-drummer','Music','Live Drums Night'],
+  ['brewery-feast','Food & Drink','Brewery Feast'], ['santa-parade','Community','Santa Claus Parade'], ['disc-golf','Sports & Adventure','Winter Disc Golf'],
+  ['ornament-painting','Arts & Culture','Ornament Painting'], ['carnival-midway','Family','Carnival Night'], ['live-guitarist','Music','Live Music Night'],
+  ['craft-market','Market','Craft Market'], ['cycling-race','Sports & Adventure','Bike Race'], ['carnival-night','Sports & Adventure','Truck Pull Challenge'],
+  ['bucks-game','Sports & Adventure','Cranbrook Bucks'],
+];
+const PER = 12, STEP = 360 / PER, SPEED = [6, 9, 4.5]; /* degrees per second for each ring */
+const rig = $('.rig'), bands = $$('.band');
+const rings = bands.map((band, b) => Array.from({ length: PER }, (_, k) => {
+  const [img, cat, title] = HERO[(b * 7 + k) % HERO.length];
   const card = document.createElement('div');
   card.className = 'ph';
-  card.style.setProperty('--i', i);
-  paint(card, CIRCO.IMG(n));
-  ring.append(card);
+  card.style.setProperty('--i', k);
+  card.innerHTML = '<span class="ring__tag"><small></small></span>';
+  card.querySelector('small').textContent = cat;
+  card.firstChild.append(title);
+  paint(card, CIRCO.IMG(img));
+  band.append(card);
   return card;
-});
-/* cards turned away from the viewer fade into the background */
-const shade = () => {
-  const rot = window.gsap ? gsap.getProperty(ring, 'rotationY') : 0;
-  faces.forEach((card, i) => card.style.setProperty('--o', ((1 - Math.cos((i * STEP + rot) * Math.PI / 180)) * .42).toFixed(2)));
-};
-if (window.gsap) gsap.set(rig, { rotationX: -10, rotationZ: 5, scale: .9 });
-shade();
-const loops = [];
+}));
+const spin = { angle: [0, STEP / 2, STEP], intro: 0, boost: 0, paused: false };
+let gap = 0;
+const measure = () => { gap = rig.querySelector('.ph').offsetHeight * 1.14; drawRings(); };
+function drawRings() {
+  bands.forEach((band, b) => {
+    const rot = spin.angle[b] + spin.intro;
+    band.style.transform = `translateY(${(b - 1) * gap}px) rotateY(${rot}deg)`;
+    /* cards turned away from the viewer fade into the background */
+    rings[b].forEach((card, k) => card.style.setProperty('--o', ((1 - Math.cos((k * STEP + rot) * Math.PI / 180)) * .45).toFixed(2)));
+  });
+}
+if (window.gsap) gsap.set(rig, { rotationX: 12, rotationZ: -8, scale: .9 });
+measure();
+addEventListener('resize', measure);
 if (animate) {
   gsap.from(rig, { scale: .35, opacity: 0, duration: 1.2, ease: 'power3.out' });
-  gsap.from(ring, { rotationY: 220, duration: 1.8, ease: 'power3.out', onUpdate: shade });
-  loops.push(gsap.to(ring, { rotationY: `-=${STEP}`, duration: .9, ease: 'power3.inOut', delay: 2.4, repeat: -1, repeatDelay: 1.5, repeatRefresh: true, onUpdate: shade }));
-  gsap.to(rig, { rotationX: 24, ease: 'none', scrollTrigger: { trigger: '.events', start: 'top bottom', end: () => `top ${$('.header').offsetHeight}`, scrub: true } });
+  gsap.fromTo(spin, { intro: -160 }, { intro: 0, duration: 2, ease: 'power3.out' });
+  gsap.ticker.add((time, dt) => {
+    if (spin.paused) return;
+    spin.boost *= .93;
+    spin.angle = spin.angle.map((a, b) => a - (SPEED[b] + spin.boost) * dt / 1000);
+    drawRings();
+  });
+  ScrollTrigger.create({ onUpdate: self => { spin.boost = Math.min(60, Math.abs(self.getVelocity()) / 30); } });
+  gsap.to(rig, { rotationX: 30, ease: 'none', scrollTrigger: { trigger: '.events', start: 'top bottom', end: () => `top ${$('.header').offsetHeight}`, scrub: true } });
 }
 const toggle = $('.motion-toggle');
 toggle.hidden = !animate;
 toggle.addEventListener('click', () => {
-  const pause = !loops[0].paused();
-  loops.forEach(t => t.paused(pause));
-  toggle.textContent = pause ? 'Play motion' : 'Pause motion';
+  spin.paused = !spin.paused;
+  toggle.textContent = spin.paused ? 'Play motion' : 'Pause motion';
 });
 
 /* ---------- Event finder ---------- */
