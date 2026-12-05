@@ -77,7 +77,8 @@ const PAGE = 8;
 const params = new URLSearchParams(location.search);
 const state = { filter: FILTERS.includes(params.get('filter')) ? params.get('filter') : 'All', q: params.get('q') || '', limit: isStatic ? 99 : PAGE };
 const grid = $('.grid'), chips = $('.chips'), input = $('#q');
-const dateFmt = new Intl.DateTimeFormat('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric' });
+const timeFmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit' });
 let events = [], cards = new Map();
 
 function inRange(date, filter) {
@@ -93,18 +94,21 @@ function matches(e) {
   const byFilter = f === 'All' || (f === 'Featured' && e.featured) || (f === 'Free' && e.free) ||
     (['Today','This Week','This Weekend'].includes(f) && inRange(e.date, f)) || e.category === f ||
     (f === 'Cranbrook Royals' && e.title.includes(f));
-  return byFilter && `${e.title} ${e.category}`.toLowerCase().includes(state.q.trim().toLowerCase());
+  return byFilter && `${e.title} ${e.category} ${e.venue || ''}`.toLowerCase().includes(state.q.trim().toLowerCase());
 }
 function makeCard(e) {
   const li = document.createElement('li');
   li.className = 'card';
   li.dataset.flipId = e.id;
-  li.innerHTML = '<div class="ph card__img"></div><h3></h3><p class="card__meta"><span></span><time></time></p>';
+  li.innerHTML = '<div class="ph card__img"></div><h3></h3><p class="card__meta"></p>';
   paint($('.ph', li), e.image);
   if (e.free) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Free'; $('.ph', li).append(b); }
   $('h3', li).textContent = e.title;
-  $('.card__meta span', li).textContent = e.category;
-  const t = $('time', li); t.dateTime = e.date.toISOString().slice(0, 10); t.textContent = dateFmt.format(e.date);
+  /* "Dec 3 • 6:00 p.m. - 9:00 p.m. • Venue" */
+  const t = document.createElement('time');
+  t.dateTime = e.date.toISOString();
+  t.textContent = [dateFmt.format(e.date), [e.date, e.end].filter(Boolean).map(d => timeFmt.format(d)).join(' - ')].join(' • ');
+  $('.card__meta', li).append(t, e.venue ? ` • ${e.venue}` : '');
   return li;
 }
 function render(withMotion = true) {

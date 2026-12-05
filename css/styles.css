@@ -65,8 +65,8 @@ a{color:inherit}
 .card{min-width:0}
 .card__img{aspect-ratio:4/5;border-radius:16px;margin-bottom:14px}
 .badge{position:absolute;top:12px;left:12px;background:var(--cream);color:var(--black);font:600 .75rem/1 Inter,sans-serif;padding:7px 11px;border-radius:99px}
-.card h3{font-size:1.35rem;line-height:1.15;overflow-wrap:anywhere}
-.card__meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.card h3{font-size:1.5rem;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.card__meta{margin-top:10px;font:600 .95rem/1.35 Inter,sans-serif;color:var(--muted)}
 .more{display:flex;margin:48px auto 0}
 .empty{display:grid;justify-items:start;gap:16px;padding:40px 0}
 

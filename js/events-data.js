@@ -8,19 +8,22 @@ const CIRCO = {
 };
 
 /* Every photo appears once on the page. Event photos are not reused in the hero or vision sections. */
+/* Times and venues are placeholders until the app's API is connected. */
 const SAMPLE = [
-  ['Santa Claus Parade','Community','santa-parade',true],['Farmers Market','Market','farmers-market',true],
-  ['Cranbrook Bucks Home Game','Sports & Adventure','bucks-game'],['Live Music Night','Music','live-guitarist'],
-  ['Holiday Toast Night','Nightlife','holiday-toast'],['Brewery Feast','Food & Drink','brewery-feast'],
-  ['Carnival Night','Family','carnival-midway'],['Gallery Night','Arts & Culture','gallery-night'],
-].map(([title, category, img, free], i) => {
-  const date = new Date();
-  date.setHours(12, 0, 0, 0);
-  date.setDate(date.getDate() + (i * 3) % 14);
-  return { id: img, title, category, date, free: !!free, featured: i % 5 === 0, image: CIRCO.IMG(img) };
+  ['Santa Claus Parade','Community','santa-parade',[17.5,19.5],'Baker Street',true],
+  ['Farmers Market','Market','farmers-market',[9,13],'Rotary Park',true],
+  ['Cranbrook Bucks Home Game','Sports & Adventure','bucks-game',[19,21.5],'Western Financial Place'],
+  ['Live Music Night','Music','live-guitarist',[20,23],'Studio Stage Door'],
+  ['Holiday Toast Night','Nightlife','holiday-toast',[18,22],'Fisher Peak Brewing'],
+  ['Brewery Feast','Food & Drink','brewery-feast',[17,21],'Heid Out Brewhouse'],
+  ['Carnival Night','Family','carnival-midway',[16,22],'Cranbrook Exhibition Grounds'],
+  ['Gallery Night','Arts & Culture','gallery-night',[18,20.5],'Cranbrook Arts Gallery'],
+].map(([title, category, img, [from, to], venue, free], i) => {
+  const at = h => { const d = new Date(); d.setDate(d.getDate() + (i * 3) % 14); d.setHours(h, (h % 1) * 60, 0, 0); return d; };
+  return { id: img, title, category, venue, date: at(from), end: at(to), free: !!free, featured: i % 5 === 0, image: CIRCO.IMG(img) };
 });
 
-const mapEvent = raw => ({ ...raw, date: new Date(raw.date) });
+const mapEvent = raw => ({ ...raw, date: new Date(raw.date), end: raw.end ? new Date(raw.end) : null });
 
 async function getEvents() {
   if (!CIRCO.API_URL) return SAMPLE;
