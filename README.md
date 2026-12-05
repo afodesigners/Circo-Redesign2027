@@ -17,7 +17,7 @@ Open the page with `?static` added to the address (animation off, all events sho
 then capture it with an HTML-to-Figma plugin such as html.to.design at 1440 and 390 wide.
 
 ## Before launch
-- Events are samples. Set `API_URL` in `js/events-data.js` and match `mapEvent()` to the app's API.
+- Events are a Dec 5, 2026 snapshot from joincirco.com (posters in `assets/img/events/`, originals in `CIRCO/Event Photos (joincirco)/`). Set `API_URL` in `js/events-data.js` and match `mapEvent()` to the app's API.
 - Photos are in `assets/img/` (WebP, from NEW Assets). Each photo is used once on the page.
 - Logo and app mockup still load from the live CIRCO site. Replace with original files in `assets/`.
 - Helvetica Now (brand font) is not included. Inter Tight stands in.

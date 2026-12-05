@@ -7,20 +7,23 @@ const CIRCO = {
   IMG: name => new URL(`assets/img/${name}.webp`, document.baseURI).href,
 };
 
-/* Every photo appears once on the page. Event photos are not reused in the hero or vision sections. */
-/* Times and venues are placeholders until the app's API is connected. */
+/* Snapshot of real listings from joincirco.com (Dec 5, 2026); posters live in assets/img/events/.
+   Times are Cranbrook wall-clock times, shown as written. An end time earlier than the start runs past midnight. */
 const SAMPLE = [
-  ['Santa Claus Parade','Community','santa-parade',[17.5,19.5],'Baker Street',true],
-  ['Farmers Market','Market','farmers-market',[9,13],'Rotary Park',true],
-  ['Cranbrook Bucks Home Game','Sports & Adventure','bucks-game',[19,21.5],'Western Financial Place'],
-  ['Live Music Night','Music','live-guitarist',[20,23],'Studio Stage Door'],
-  ['Holiday Toast Night','Nightlife','holiday-toast',[18,22],'Fisher Peak Brewing'],
-  ['Brewery Feast','Food & Drink','brewery-feast',[17,21],'Heid Out Brewhouse'],
-  ['Carnival Night','Family','carnival-midway',[16,22],'Cranbrook Exhibition Grounds'],
-  ['Gallery Night','Arts & Culture','gallery-night',[18,20.5],'Cranbrook Arts Gallery'],
-].map(([title, category, img, [from, to], venue, free], i) => {
-  const at = h => { const d = new Date(); d.setDate(d.getDate() + (i * 3) % 14); d.setHours(h, (h % 1) * 60, 0, 0); return d; };
-  return { id: img, title, category, venue, date: at(from), end: at(to), free: !!free, featured: i % 5 === 0, image: CIRCO.IMG(img) };
+  ['Santa Claus Parade','Community','santa-claus-parade','2026-12-05','18:30','20:00','Downtown Cranbrook'],
+  ['Christmas Movie Night','Arts & Culture','christmas-movie-night','2026-12-05','18:00','21:00','Cranbrook Community Theatre'],
+  ['Paint & Sip','Arts & Culture','paint-and-sip','2026-12-06','15:00','17:00','Fort Steele Heritage Town'],
+  ['Alien to the Ignorant','Music','alien-to-the-ignorant','2026-12-09','19:00','22:00','The York'],
+  ['Ktunaxa Artisan Market','Market','ktunaxa-artisan-market','2026-12-11','10:00','16:00','Ktunaxa Nation Building'],
+  ['Brittany Lyseng','Arts & Culture','brittany-lyseng','2026-12-12','19:00','22:00','The York'],
+  ['George Canyon & Aaron Pritchett','Music','george-canyon-aaron-pritchett','2026-12-18','20:00','22:00','Key City Theatre'],
+  ['Once Upon a New Year Family Party','Family','new-year-family-party','2026-12-31','17:00','21:00','Colombo Hall'],
+  ["Rockin' NYE with Side Hustle",'Nightlife','rockin-nye-side-hustle','2026-12-31','20:00','01:00','Cranbrook Curling Centre'],
+  ['Finding Neverland','Arts & Culture','finding-neverland','2027-01-15','19:00','22:00','Key City Theatre'],
+].map(([title, category, img, day, from, to, venue]) => {
+  const date = new Date(`${day}T${from}`), end = new Date(`${day}T${to}`);
+  if (end < date) end.setDate(end.getDate() + 1);
+  return { id: img, title, category, venue, date, end, free: false, featured: false, image: CIRCO.IMG(`events/${img}`) };
 });
 
 const mapEvent = raw => ({ ...raw, date: new Date(raw.date), end: raw.end ? new Date(raw.end) : null });
