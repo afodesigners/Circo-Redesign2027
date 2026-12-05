@@ -3,7 +3,8 @@
    adjust mapEvent() to match its fields. Nothing else needs to change. */
 const CIRCO = {
   API_URL: '',
-  IMG: name => `assets/img/${name}.webp`,
+  /* Absolute URL: a relative url() inside a CSS variable resolves against css/, not the page */
+  IMG: name => new URL(`assets/img/${name}.webp`, document.baseURI).href,
 };
 
 /* Every photo appears once on the page. Event photos are not reused in the hero or vision sections. */
