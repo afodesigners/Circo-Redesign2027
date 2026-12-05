@@ -11,13 +11,14 @@ if (window.gsap) gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 const paint = (el, url) => el.style.setProperty('--img', `url("${url}")`);
 $$('[data-img]').forEach(el => paint(el, CIRCO.IMG(el.dataset.img)));
 
-/* ---------- Hero photo wall ---------- */
-const columns = [['01','12','17','05','09','15'], ['13','03','11','07','26','04'], ['24','35','02','19','14','33']];
+/* ---------- Hero photo wall ----------
+   Each photo appears once (no duplicated loop track), so columns drift up and back instead of looping. */
+const columns = [['street-festival','hockey-action','craft-market'], ['concert-crowd','ski-chairlift','band-drummer'], ['carnival-night','cycling-race','disc-golf']];
 const loops = [];
 $$('.wall__col').forEach((col, i) => {
   const track = document.createElement('div');
   track.className = 'wall__track';
-  [...columns[i], ...columns[i]].forEach(n => {
+  columns[i].forEach(n => {
     const card = document.createElement('div');
     card.className = 'ph';
     paint(card, CIRCO.IMG(n));
@@ -25,8 +26,9 @@ $$('.wall__col').forEach((col, i) => {
   });
   col.append(track);
   if (animate) {
+    const travel = () => -Math.max(0, track.offsetHeight - col.offsetHeight);
     const down = i === 1;
-    loops.push(gsap.fromTo(track, { yPercent: down ? -50 : 0 }, { yPercent: down ? 0 : -50, duration: 38 + i * 7, ease: 'none', repeat: -1 }));
+    loops.push(gsap.fromTo(track, { y: down ? travel : 0 }, { y: down ? 0 : travel, duration: 14 + i * 3, ease: 'sine.inOut', yoyo: true, repeat: -1, invalidateOnRefresh: true }));
   }
 });
 const toggle = $('.motion-toggle');

@@ -40,7 +40,7 @@ a{color:inherit}
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;rotate:6deg;scale:1.12;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .wall__col{min-height:0}
 .wall__track{display:flex;flex-direction:column}
-.wall .ph{aspect-ratio:3/4;margin-bottom:14px;border-radius:14px;flex:none}
+.wall .ph{aspect-ratio:2/3;margin-bottom:14px;border-radius:14px;flex:none}
 .ph{position:relative;background:var(--img) center/cover,linear-gradient(160deg,#3a2422,var(--surface))}
 .motion-toggle{position:absolute;left:var(--pad);bottom:20px;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;min-height:32px}
 
@@ -72,7 +72,7 @@ a{color:inherit}
 
 .vision{padding:clamp(80px,12vw,170px) var(--pad);text-align:center;display:grid;justify-items:center;gap:32px;overflow:hidden}
 .vision__photos{display:flex;gap:clamp(10px,3vw,36px);justify-content:center;width:100%;margin-bottom:24px}
-.vision__photos .ph{width:min(28%,300px);aspect-ratio:3/4;border-radius:999px}
+.vision__photos .ph{width:min(40%,320px);aspect-ratio:3/4;border-radius:999px}
 .vision h2{max-width:18ch}
 .vision p{max-width:46ch;color:var(--muted);font-size:1.15rem}
 

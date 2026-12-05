@@ -3,18 +3,15 @@
    adjust mapEvent() to match its fields. Nothing else needs to change. */
 const CIRCO = {
   API_URL: '',
-  IMG: n => `https://app.joincirco.com/img/hero-${n}.webp`,
+  IMG: name => `assets/img/${name}.webp`,
 };
 
+/* Every photo appears once on the page. Event photos are not reused in the hero or vision sections. */
 const SAMPLE = [
-  ['Santa Claus Parade','Community','01',true],['CIRCO Meetup','Community','02'],['Live Drums Night','Music','03'],
-  ['Girls’ Night Out','Nightlife','04'],['Farmers Market','Market','05'],['Pumpkin Carving','Family','06'],
-  ['Cranbrook Bucks Home Game','Sports & Adventure','07'],['Patio Night','Nightlife','08'],['Gallery Night','Arts & Culture','09'],
-  ['Pool Night','Nightlife','10'],['Street Festival','Community','11'],['Pizza & Beer Flights','Food & Drink','12'],
-  ['Ugly Sweater Night','Food & Drink','13'],['Friday Night Out','Nightlife','14'],['Ski Day','Sports & Adventure','15'],
-  ['Darts Night','Nightlife','16'],['Live Concert','Music','17'],['Pumpkin Painting','Arts & Culture','18'],
-  ['Hula Hoop Show','Family','19'],['Truck Pull Challenge','Sports & Adventure','21'],['Country Night','Music','24'],
-  ['Food Truck Night','Food & Drink','26'],['Craft Market','Market','35'],['Carnival Night','Family','33'],
+  ['Santa Claus Parade','Community','santa-parade',true],['Farmers Market','Market','farmers-market',true],
+  ['Cranbrook Bucks Home Game','Sports & Adventure','bucks-game'],['Live Music Night','Music','live-guitarist'],
+  ['Holiday Toast Night','Nightlife','holiday-toast'],['Brewery Feast','Food & Drink','brewery-feast'],
+  ['Carnival Night','Family','carnival-midway'],['Gallery Night','Arts & Culture','gallery-night'],
 ].map(([title, category, img, free], i) => {
   const date = new Date();
   date.setHours(12, 0, 0, 0);

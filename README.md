@@ -18,6 +18,7 @@ then capture it with an HTML-to-Figma plugin such as html.to.design at 1440 and 
 
 ## Before launch
 - Events are samples. Set `API_URL` in `js/events-data.js` and match `mapEvent()` to the app's API.
-- Photos, logo and app mockup load from the live CIRCO sites. Replace with original files in `assets/`.
+- Photos are in `assets/img/` (WebP, from NEW Assets). Each photo is used once on the page.
+- Logo and app mockup still load from the live CIRCO site. Replace with original files in `assets/`.
 - Helvetica Now (brand font) is not included. Inter Tight stands in.
 - "Submit event" and "About" link to the current live pages.
