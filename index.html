@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CIRCO | Discover your city</title>
+  <meta name="description" content="Circo helps people discover what's happening around them: nightlife, concerts, local markets, hidden events and community culture.">
+  <meta name="theme-color" content="#121212">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://app.joincirco.com">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="#main" translate="no"><img src="https://images.squarespace-cdn.com/content/v1/69d17f517aaa8d5fbab4eb68/f5f2c21f-920e-48ff-a407-15bfb9f6cd47/logo+%5Bred%5D.png" alt="CIRCO" width="104" height="28"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#events">Events</a>
+      <a href="#why">Why Circo</a>
+      <a href="#app">The app</a>
+      <a href="https://www.joincirco.com/submit-event-1">Submit event</a>
+    </nav>
+    <a class="btn btn--red header__cta" href="https://app.joincirco.com/">Be first to know</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__copy">
+        <h1 class="hero__title">Your city is more <em>alive</em> than you think.</h1>
+        <p class="hero__lead">Find nightlife, live music, markets and community events around you in Cranbrook.</p>
+        <div class="actions">
+          <a class="btn btn--red" href="#events">Explore events</a>
+          <a class="btn btn--line" href="https://app.joincirco.com/">Be first to know</a>
+        </div>
+      </div>
+      <div class="wall" aria-hidden="true">
+        <div class="wall__col"></div>
+        <div class="wall__col"></div>
+        <div class="wall__col"></div>
+      </div>
+      <button class="motion-toggle" type="button">Pause motion</button>
+    </section>
+
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="events__head">
+        <h2 id="events-title">What’s happening in Cranbrook</h2>
+        <p class="notice" id="data-notice">Sample events for design review. Dates are not real.</p>
+      </div>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q">Search events or categories</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Try “music” or “market”…">
+      </form>
+      <div class="chips" role="group" aria-label="Filter events"></div>
+      <p class="count" role="status" aria-live="polite"></p>
+      <ul class="grid"></ul>
+      <div class="empty" hidden>
+        <p>No sample events match these filters.</p>
+        <button class="btn btn--line" type="button" id="reset">Show all events</button>
+      </div>
+      <button class="btn btn--line more" type="button">Show more events</button>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Discovery is broken.</h2>
+      <p class="why__statement">The best events are scattered across Instagram stories, posters, Facebook groups, word of mouth and random links.</p>
+      <p class="why__after">Most people miss what’s happening. Not because nothing exists, but because discovery is fragmented.</p>
+    </section>
+
+    <section class="vision" aria-labelledby="vision-title">
+      <div class="vision__photos" aria-hidden="true">
+        <div class="ph" data-img="11"></div><div class="ph" data-img="05"></div><div class="ph" data-img="17"></div>
+      </div>
+      <h2 id="vision-title">We believe cities feel better when people go out more.</h2>
+      <p>Circo is a modern event discovery platform and culture, built for real cities and real communities.</p>
+    </section>
+
+    <section class="app" id="app" aria-labelledby="app-title">
+      <div class="app__text">
+        <h2 id="app-title">Less “there’s nothing to do.” More “see you there.”</h2>
+        <dl class="features">
+          <div><dt>Discover</dt><dd>What’s on today, this weekend and this week, sorted by what you’re into.</dd></div>
+          <div><dt>Map</dt><dd>See what’s happening around the corner, not just across town.</dd></div>
+          <div><dt>Saved</dt><dd>Save the nights worth showing up for and get a nudge before they start.</dd></div>
+          <div><dt>Food &amp; Drink</dt><dd>Local spots, specials and the places worth knowing about.</dd></div>
+        </dl>
+      </div>
+      <div class="phone"><img src="https://images.squarespace-cdn.com/content/v1/69d17f517aaa8d5fbab4eb68/fca724c3-dbd5-4a54-9f23-69060cf8ac83/Festive+event+app+on+smartphone.png" alt="The Circo app showing what’s happening in Cranbrook" loading="lazy" width="800" height="800"></div>
+    </section>
+
+    <section class="join" aria-labelledby="join-title">
+      <p class="join__meet">The best part of going out isn’t always where you go. It’s who you meet along the way.</p>
+      <h2 id="join-title">Your city. <span>Your Circo.</span></h2>
+      <p>The Circo app is coming to Cranbrook in winter&nbsp;2027.</p>
+      <a class="btn btn--dark" href="https://app.joincirco.com/">Be first to know</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span translate="no">Circo</span>, Cranbrook</p>
+    <nav aria-label="Footer">
+      <a href="https://www.joincirco.com/about">About</a>
+      <a href="https://www.joincirco.com/submit-event-1">Submit an event</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/Flip.min.js" defer></script>
+  <script src="js/events-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
