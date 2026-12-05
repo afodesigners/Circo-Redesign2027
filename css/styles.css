@@ -165,5 +165,11 @@ html{-webkit-tap-highlight-color:rgb(255 56 46 / .25)}
 }
 
 /* cover stack: sections that slide over the pinned one before them */
-.events,.vision{position:relative;z-index:1;background:var(--black)}
+.events,.vision{position:relative;z-index:1}
+
+/* light sections: cream ground, ink text, so the page alternates dark / light */
+.events,.vision{background:var(--cream);color:var(--black);--muted:#6B635E;--surface:#fff;--border:#E3D8D0}
+.events :focus-visible,.vision :focus-visible{outline-color:var(--black)}
+.events .search input,.events .chip,.events .btn--line{color:var(--black)}
+.events .btn--line:hover{border-color:var(--black)}
 .join{position:relative;z-index:1}
