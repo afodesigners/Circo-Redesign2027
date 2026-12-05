@@ -81,7 +81,7 @@ a{color:inherit}
 .vision h2{max-width:18ch}
 .vision p{max-width:46ch;color:var(--muted);font-size:1.15rem}
 
-.app{background:var(--surface)}
+.app{background:var(--black)}
 .app__pin{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);padding:clamp(80px,10vw,140px) var(--pad)}
 .app h2{font-size:clamp(2rem,3.6vw,3.4rem);margin-bottom:clamp(24px,4vh,44px)}
 .steps{position:relative}
@@ -164,7 +164,7 @@ html{-webkit-tap-highlight-color:rgb(255 56 46 / .25)}
 }
 
 /* cover stack: sections that slide over the pinned one before them */
-/* light sections: cream ground with black text, so the page alternates dark / light (brand board: cream tile for light contexts) */
-.events,.vision{position:relative;z-index:1;background:var(--cream);color:var(--black);color-scheme:light;--muted:var(--border);--field:transparent}
-.events .btn--line:hover{background:var(--black);color:var(--cream)}
+/* surface sections: #1C1C1C ground alternating with the black ones; text stays cream / secondary grey.
+   Search and chips sit on black here so they still read as inset fields. */
+.events,.vision{position:relative;z-index:1;background:var(--surface);--field:var(--black)}
 .join{position:relative;z-index:1}
