@@ -81,12 +81,49 @@ a{color:inherit}
 .vision h2{max-width:18ch}
 .vision p{max-width:46ch;color:var(--muted);font-size:1.15rem}
 
-.app{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(32px,6vw,96px);padding:clamp(80px,10vw,140px) var(--pad);background:var(--surface)}
-.app h2{font-size:clamp(2rem,4vw,3.6rem);margin-bottom:48px}
-.features div{display:grid;grid-template-columns:minmax(0,12rem) 1fr;gap:8px 24px;padding:24px 0;border-top:1px solid var(--border)}
-.features dt{font-size:1.4rem;text-transform:uppercase}
-.features dd{color:var(--muted)}
-.phone img{display:block;width:100%;height:auto;border-radius:28px}
+.app{background:var(--surface)}
+.app__pin{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);padding:clamp(80px,10vw,140px) var(--pad)}
+.app h2{font-size:clamp(2rem,3.6vw,3.4rem);margin-bottom:clamp(24px,4vh,44px)}
+.steps{position:relative}
+.steps__fill{display:none}
+.features{list-style:none}
+.feature{display:grid;grid-template-columns:minmax(0,12rem) 1fr;gap:8px 24px;width:100%;padding:clamp(16px,2.6vh,24px) 0;border:0;border-top:1px solid var(--border);background:none;color:inherit;font:inherit;text-align:left;cursor:default}
+.feature__name{font:900 1.4rem/1 var(--display);text-transform:uppercase}
+.feature__text{color:var(--muted)}
+.app__cta{margin-top:clamp(20px,4vh,36px)}
+/* the app image is a wide banner: crop it to the phone and the Santa card (x 470-960 of 1000) */
+.app__stage{position:relative;width:100%;aspect-ratio:490/444;justify-self:center}
+.shot{position:absolute;inset:0;overflow:hidden;border-radius:28px;background:#000}
+.shot img{position:absolute;top:0;left:-95.92%;width:204.08%;height:100%;max-width:none}
+.shot__focus,.pop{display:none}
+
+/* live walkthrough: desktop with motion on (js/app-section.js adds .is-live and pins .app__pin) */
+.app.is-live .app__pin{height:calc(100svh - var(--head));padding-block:clamp(24px,5vh,64px)}
+.app.is-live .app__stage{width:min(100%,calc((100svh - var(--head) - 2*clamp(24px,5vh,64px))*1.1))}
+.app.is-live .steps{padding-left:28px}
+.app.is-live .steps::before,.app.is-live .steps__fill{content:"";display:block;position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+.app.is-live .steps__fill{z-index:1;background:var(--red);transform-origin:top;transform:scaleY(.25)}
+.app.is-live .feature{cursor:pointer;opacity:.38;transition:opacity .3s}
+.app.is-live .feature:hover{opacity:.7}
+.app.is-live .feature[aria-current=step]{opacity:1}
+.app.is-live .feature[aria-current=step] .feature__name{color:var(--red)}
+.app.is-live .shot__focus{display:block;position:absolute;border:2px solid var(--red);border-radius:14px;box-shadow:0 0 0 100vmax rgb(0 0 0 / .45);pointer-events:none}
+.app.is-live .pop{display:block;position:absolute;z-index:2;width:clamp(190px,15vw,236px);padding:14px;border-radius:18px;background:var(--cream);color:var(--black);box-shadow:0 24px 48px rgb(0 0 0 / .5);font-size:.8rem;line-height:1.35;visibility:hidden}
+.pop small{display:block;font:600 .66rem/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#c4160d;margin-bottom:4px}
+.pop strong{display:block;font:900 1.05rem/1.1 var(--display)}
+.pop__meta{display:block;margin-top:4px;color:#5c5550}
+.pop__img{aspect-ratio:16/9;border-radius:10px;margin-bottom:10px}
+.pop__row{display:flex;gap:12px;align-items:center}
+.pop__icon{flex:none;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--black);fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pop__heart{stroke:var(--red);fill:var(--red);fill-opacity:0}
+.pop__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pop__chips span{padding:5px 10px;border-radius:99px;border:1px solid #d9cfc8;font-weight:600}
+.pop__chips .on{background:var(--red);border-color:var(--red)}
+.pop__map{display:block;width:100%;height:auto;margin-bottom:10px;border-radius:10px;background:#efe6df}
+.pop__streets{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round}
+.pop__route{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pop__you{fill:var(--black);stroke:var(--cream);stroke-width:3}
+.pop__pin{fill:var(--red);transform-box:fill-box;transform-origin:50% 100%}
 
 .join{background:var(--red);color:var(--black);padding:clamp(80px,11vw,160px) var(--pad);display:grid;justify-items:center;text-align:center;gap:32px}
 .join__meet{max-width:30ch;font:italic 400 clamp(1.5rem,2.8vw,2.4rem)/1.35 "Playfair Display",Georgia,serif;text-wrap:balance}
@@ -101,8 +138,8 @@ a{color:inherit}
   .header{gap:12px}.nav{display:none}.header__cta{margin-left:auto;min-height:40px;padding:0 16px}
   .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;max-height:none;gap:16px;padding-top:36px}
   .motion-toggle{bottom:6px}
-  .app{grid-template-columns:1fr}
-  .features div{grid-template-columns:1fr}
+  .app__pin{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
   .chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 0 10px}
   .chip{flex:none;min-height:44px}
 }

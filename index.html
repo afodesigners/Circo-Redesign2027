@@ -73,16 +73,57 @@
     </section>
 
     <section class="app" id="app" aria-labelledby="app-title">
-      <div class="app__text">
-        <h2 id="app-title">Less “there’s nothing to do.” More “see you there.”</h2>
-        <dl class="features">
-          <div><dt>Discover</dt><dd>What’s on today, this weekend and this week, sorted by what you’re into.</dd></div>
-          <div><dt>Map</dt><dd>See what’s happening around the corner, not just across town.</dd></div>
-          <div><dt>Saved</dt><dd>Save the nights worth showing up for and get a nudge before they start.</dd></div>
-          <div><dt>Food &amp; Drink</dt><dd>Local spots, specials and the places worth knowing about.</dd></div>
-        </dl>
+      <div class="app__pin">
+        <div class="app__text">
+          <h2 id="app-title">Less “there’s nothing to do.” More “see you there.”</h2>
+          <div class="steps">
+            <span class="steps__fill" aria-hidden="true"></span>
+            <ol class="features">
+              <li><button class="feature" type="button"><span class="feature__name">Discover</span><span class="feature__text">What’s on today, this weekend and this week, sorted by what you’re into.</span></button></li>
+              <li><button class="feature" type="button"><span class="feature__name">Food &amp; Drink</span><span class="feature__text">Local spots, specials and the places worth knowing about.</span></button></li>
+              <li><button class="feature" type="button"><span class="feature__name">Map</span><span class="feature__text">See what’s happening around the corner, not just across town.</span></button></li>
+              <li><button class="feature" type="button"><span class="feature__name">Saved</span><span class="feature__text">Save the nights worth showing up for and get a nudge before they start.</span></button></li>
+            </ol>
+          </div>
+          <a class="btn btn--red app__cta" href="https://app.joincirco.com/">Be first to know</a>
+        </div>
+        <div class="app__stage">
+          <div class="shot">
+            <img src="https://images.squarespace-cdn.com/content/v1/69d17f517aaa8d5fbab4eb68/fca724c3-dbd5-4a54-9f23-69060cf8ac83/Festive+event+app+on+smartphone.png?format=1500w" alt="The Circo app showing what’s happening in Cranbrook" loading="lazy" width="1000" height="444">
+            <span class="shot__focus" aria-hidden="true"></span>
+          </div>
+          <!-- floating cards, one set per step (data-step), driven by js/app-section.js -->
+          <div class="pop" data-step="0" style="top:10%;right:-10%" aria-hidden="true">
+            <div class="ph pop__img" data-img="band-drummer"></div>
+            <small>Tonight · 8 PM</small><strong>Live Drums Night</strong><span class="pop__meta">Music · Cranbrook</span>
+          </div>
+          <div class="pop" data-step="0" style="top:66%;left:-10%" aria-hidden="true">
+            <small>Sorted by what you’re into</small>
+            <div class="pop__chips"><span class="on">Music</span><span>Nightlife</span><span>Free</span></div>
+          </div>
+          <div class="pop" data-step="1" style="top:26%;right:-10%" aria-hidden="true">
+            <div class="pop__row">
+              <svg class="pop__icon" viewBox="0 0 24 24"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18M18 3c-2.5 2.5-2.5 7.5 0 9.5V21"/></svg>
+              <div><small>Food &amp; Drink</small><strong>Local spots near you</strong><span class="pop__meta">Specials worth knowing about</span></div>
+            </div>
+          </div>
+          <div class="pop" data-step="2" style="top:42%;right:-12%" aria-hidden="true">
+            <svg class="pop__map" viewBox="0 0 220 110">
+              <path class="pop__streets" d="M0 30H220M0 80H220M60 0V110M150 0V110M0 108L220 4"/>
+              <path class="pop__route" d="M30 92H60V30H150V22"/>
+              <circle cx="30" cy="92" r="6" class="pop__you"/>
+              <path class="pop__pin" d="M150 24c-6-7-9-11-9-15a9 9 0 0 1 18 0c0 4-3 8-9 15z"/>
+            </svg>
+            <strong>3 events within 1 km</strong><span class="pop__meta">Around the corner, not across town</span>
+          </div>
+          <div class="pop" data-step="3" style="top:62%;left:-10%" aria-hidden="true">
+            <div class="pop__row">
+              <svg class="pop__icon pop__heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>
+              <div><small>Reminder</small><strong>Santa Claus Parade</strong><span class="pop__meta">Starts in 1 hour</span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="phone"><img src="https://images.squarespace-cdn.com/content/v1/69d17f517aaa8d5fbab4eb68/fca724c3-dbd5-4a54-9f23-69060cf8ac83/Festive+event+app+on+smartphone.png" alt="The Circo app showing what’s happening in Cranbrook" loading="lazy" width="800" height="800"></div>
     </section>
 
     <section class="join" aria-labelledby="join-title">
@@ -108,5 +149,6 @@
   <script src="js/vendor/Flip.min.js" defer></script>
   <script src="js/events-data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/app-section.js" type="module"></script>
 </body>
 </html>

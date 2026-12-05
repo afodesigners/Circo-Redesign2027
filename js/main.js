@@ -136,7 +136,6 @@ $('.more').addEventListener('click', () => { state.limit += PAGE; render(); });
 getEvents().then(list => {
   events = list;
   cards = new Map(list.map(e => [e.id, makeCard(e)]));
-  $('#data-notice').hidden = !!CIRCO.API_URL;
   render(false);
   if (animate) ScrollTrigger.refresh();
 }).catch(() => { $('.count').textContent = 'Events could not load. Refresh the page to try again.'; $('.more').hidden = true; });
@@ -162,6 +161,5 @@ if (animate) {
         scrollTrigger: { trigger: '.why__statement', start: 'top 80%', end: 'bottom 45%', scrub: true } }) });
     gsap.utils.toArray('.vision__photos .ph').forEach((el, i) =>
       gsap.fromTo(el, { y: 60 + i * 40 }, { y: -40 - i * 30, ease: 'none', scrollTrigger: { trigger: '.vision', start: 'top bottom', end: 'bottom top', scrub: true } }));
-    gsap.fromTo('.phone img', { rotate: -6, y: 60 }, { rotate: 3, y: -30, ease: 'none', scrollTrigger: { trigger: '.app', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 }
