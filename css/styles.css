@@ -70,8 +70,8 @@ a{color:inherit}
 .more{display:flex;margin:48px auto 0}
 .empty{display:grid;justify-items:start;gap:16px;padding:40px 0}
 
-.why{padding:clamp(80px,12vw,180px) var(--pad);background:var(--cream);color:var(--black)}
-.why h2{font-size:1.5rem;margin-bottom:32px;color:#c4160d}
+.why{padding:clamp(80px,12vw,180px) var(--pad);background:var(--black);color:var(--cream)}
+.why h2{font-size:1.5rem;margin-bottom:32px;color:var(--red)}
 .why__statement{max-width:20ch;font:900 clamp(2.2rem,5.6vw,5.4rem)/1.04 var(--display);letter-spacing:-.025em}
 .why__after{max-width:44ch;margin-top:48px;margin-left:auto;font-size:1.25rem}
 
